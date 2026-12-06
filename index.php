@@ -27,13 +27,13 @@ if (isset($_GET['set_font'])) {
   if ($font_choice == 'large') {
     $_SESSION['font_size'] = '18px';
   }
-    
+
   if (isset($_GET['page'])) {
     $redirect_page = $_GET['page'];
   } else {
     $redirect_page = 'home';
- }
-    
+  }
+
   header("Location: " . $_SERVER['PHP_SELF'] . "?page=" . $redirect_page);
   exit();
 }
@@ -45,14 +45,37 @@ if (isset($_GET['toggle_contrast'])) {
     $_SESSION['high_contrast'] = false;
   } else {
     $_SESSION['high_contrast'] = true;
- }
-  
+  }
+
   if (isset($_GET['page'])) {
     $redirect_page = $_GET['page'];
   } else {
     $redirect_page = 'home';
   }
-  
+
+  header("Location: " . $_SERVER['PHP_SELF'] . "?page=" . $redirect_page);
+  exit();
+}
+
+// ai ui revamp theme
+
+if (!isset($_SESSION['ai_ui'])) {
+  $_SESSION['ai_ui'] = false;
+}
+
+if (isset($_GET['toggle_ai_ui'])) {
+  if ($_SESSION['ai_ui'] === true) {
+    $_SESSION['ai_ui'] = false;
+  } else {
+    $_SESSION['ai_ui'] = true;
+  }
+
+  if (isset($_GET['page'])) {
+    $redirect_page = $_GET['page'];
+  } else {
+    $redirect_page = 'home';
+  }
+
   header("Location: " . $_SERVER['PHP_SELF'] . "?page=" . $redirect_page);
   exit();
 }
@@ -81,15 +104,15 @@ if (isset($_GET['page'])) {
 }
 
 $page_map = [
-  'home'             => 'pages/home.php',
-  'login'            => 'pages/accounts.php',
-  'register'         => 'pages/accounts.php',
-  'search'           => 'pages/search.php',
-  'profile'          => 'pages/profile.php',
-  'bookings'         => 'pages/bookings.php',
-  'messages'         => 'pages/messages.php',
-  'tutor_dashboard'  => 'pages/tutor_dashboard.php',
-  'admin'            => 'pages/admin.php'
+  'home' => 'pages/home.php',
+  'login' => 'pages/accounts.php',
+  'register' => 'pages/accounts.php',
+  'search' => 'pages/search.php',
+  'profile' => 'pages/profile.php',
+  'bookings' => 'pages/bookings.php',
+  'messages' => 'pages/messages.php',
+  'tutor_dashboard' => 'pages/tutor_dashboard.php',
+  'admin' => 'pages/admin.php'
 ];
 
 if (array_key_exists($active_page, $page_map)) {
